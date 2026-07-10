@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projection Degeneracy in Gravity Shift</title>
+    <style>
+      :root {
+        --bg-top: #0e1a22;
+        --bg-bottom: #192734;
+        --panel: #12202b;
+        --panel-edge: #2a3a48;
+        --ink: #e8f0f6;
+        --muted: #a7b6c4;
+        --accent: #7ee081;
+        --warn: #ff9d5c;
+        --axis: #5aa9e6;
+        --normal: #f2c14e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+        color: var(--ink);
+        background: radial-gradient(1200px 700px at 15% 10%, #223545, transparent 55%),
+          linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      }
+
+      header {
+        padding: 32px 28px 10px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: clamp(26px, 3vw, 36px);
+        letter-spacing: 0.5px;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 860px;
+        line-height: 1.5;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+        padding: 22px 28px 30px;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      }
+
+      .card {
+        background: linear-gradient(160deg, rgba(18, 32, 43, 0.95), rgba(12, 22, 30, 0.92));
+        border: 1px solid var(--panel-edge);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 20px 40px rgba(6, 12, 18, 0.35);
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .math {
+        font-family: "Courier New", Courier, monospace;
+        background: rgba(0, 0, 0, 0.28);
+        border-radius: 12px;
+        padding: 10px 12px;
+        color: #cfe9ff;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 8px;
+        vertical-align: middle;
+        background: currentColor;
+      }
+
+      .legend .normal {
+        color: var(--normal);
+      }
+
+      .legend .forward {
+        color: var(--accent);
+      }
+
+      .legend .projected {
+        color: var(--axis);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Why the Forward Projection Degenerates</h1>
+      <p>
+        The player’s facing is derived by projecting a chosen forward vector onto the new
+        surface plane. If that forward is parallel to the surface normal, projection removes
+        the entire vector and you end up with zero length. This is the “degenerate” case.
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Case A — Healthy Projection</h2>
+        <svg viewBox="0 0 360 260" width="100%" height="260" role="img" aria-label="Healthy projection">
+          <defs>
+            <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)" />
+            </marker>
+            <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="var(--axis)" />
+            </marker>
+            <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="var(--normal)" />
+            </marker>
+          </defs>
+
+          <rect x="20" y="40" width="260" height="170" rx="12" fill="#101c26" stroke="#2a3a48" />
+          <line x1="40" y1="180" x2="260" y2="70" stroke="#334a5c" stroke-width="4" />
+          <line x1="150" y1="90" x2="210" y2="30" stroke="var(--normal)" stroke-width="4" marker-end="url(#arrow-gold)" />
+          <line x1="150" y1="90" x2="250" y2="120" stroke="var(--accent)" stroke-width="4" marker-end="url(#arrow-green)" />
+          <line x1="150" y1="90" x2="220" y2="120" stroke="var(--axis)" stroke-width="4" marker-end="url(#arrow-blue)" />
+
+          <text x="24" y="28" fill="var(--muted)" font-size="12">Surface plane</text>
+          <text x="215" y="30" fill="var(--normal)" font-size="12">normal n</text>
+          <text x="248" y="120" fill="var(--accent)" font-size="12">forward v</text>
+          <text x="228" y="130" fill="var(--axis)" font-size="12">v projected</text>
+        </svg>
+        <div class="math">
+          v&#8329; = v - n (v · n)
+          <br />
+          v&#8329; ≠ 0 &nbsp;→&nbsp; valid forward on surface
+        </div>
+        <div class="legend">
+          <span class="normal">surface normal</span>
+          <span class="forward">chosen forward</span>
+          <span class="projected">projected forward</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Case B — Degenerate Projection</h2>
+        <svg viewBox="0 0 360 260" width="100%" height="260" role="img" aria-label="Degenerate projection">
+          <defs>
+            <marker id="arrow-warn" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="var(--warn)" />
+            </marker>
+            <marker id="arrow-gold-2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="var(--normal)" />
+            </marker>
+          </defs>
+
+          <rect x="20" y="40" width="260" height="170" rx="12" fill="#101c26" stroke="#2a3a48" />
+          <line x1="40" y1="180" x2="260" y2="70" stroke="#334a5c" stroke-width="4" />
+          <line x1="150" y1="90" x2="210" y2="30" stroke="var(--normal)" stroke-width="4" marker-end="url(#arrow-gold-2)" />
+          <line x1="150" y1="90" x2="210" y2="30" stroke="var(--warn)" stroke-width="6" stroke-dasharray="6 6" marker-end="url(#arrow-warn)" />
+          <circle cx="150" cy="90" r="5" fill="var(--warn)" />
+
+          <text x="24" y="28" fill="var(--muted)" font-size="12">Surface plane</text>
+          <text x="215" y="30" fill="var(--normal)" font-size="12">normal n</text>
+          <text x="224" y="48" fill="var(--warn)" font-size="12">forward v</text>
+          <text x="200" y="200" fill="var(--warn)" font-size="13">v projected = 0</text>
+        </svg>
+        <div class="math">
+          v ∥ n &nbsp;→&nbsp; v&#8329; = v - n (v · n) = 0
+          <br />
+          normalize(0) is undefined → yaw becomes unstable
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

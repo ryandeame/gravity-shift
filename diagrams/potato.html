@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Masterpiece Andean Potato - SVG Edition</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .canvas {
+            width: 800px;
+            height: 800px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The Masterpiece Andean Potato (SVG)</h1>
+
+    <div class="canvas">
+        <svg viewBox="0 0 500 500" width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Complex Texture Filter -->
+                <filter id="potato-texture" x="-20%" y="-20%" width="140%" height="140%">
+                    <!-- Base grain -->
+                    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" />
+                    <feDiffuseLighting in="noise" lighting-color="#fff" surfaceScale="2">
+                        <feDistantLight azimuth="45" elevation="60" />
+                    </feDiffuseLighting>
+                    <feComposite operator="in" in2="SourceGraphic" />
+
+                    <!-- Dirt/Earth bumps -->
+                    <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="3" result="dirt" />
+                    <feDisplacementMap in="SourceGraphic" in2="dirt" scale="5" xChannelSelector="R"
+                        yChannelSelector="G" />
+                </filter>
+
+                <!-- Color Gradients -->
+                <radialGradient id="purplePatch" cx="30%" cy="40%" r="70%">
+                    <stop offset="0%" style="stop-color:#6b21a8; stop-opacity:0.9" />
+                    <stop offset="60%" style="stop-color:#4c1d95; stop-opacity:0.7" />
+                    <stop offset="100%" style="stop-color:#2e1065; stop-opacity:0" />
+                </radialGradient>
+
+                <radialGradient id="goldBase" cx="50%" cy="50%" r="60%">
+                    <stop offset="0%" style="stop-color:#fbbf24; stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#d97706; stop-opacity:0.9" />
+                    <stop offset="100%" style="stop-color:#92400e; stop-opacity:0.8" />
+                </radialGradient>
+
+                <filter id="crevice-shadow">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feOffset dx="2" dy="2" />
+                    <feComposite operator="out" in2="blur" />
+                </filter>
+            </defs>
+
+            <!-- Shadow -->
+            <ellipse cx="250" cy="420" rx="120" ry="20" fill="rgba(0,0,0,0.1)" filter="blur(8px)" />
+
+            <!-- Main Potato Body (The "Andean" Irregular Shape) -->
+            <path d="M 120 250 
+                     C 100 150, 180 80, 250 100 
+                     C 320 120, 380 90, 420 180 
+                     C 450 250, 430 350, 350 400 
+                     C 280 430, 150 420, 120 350 
+                     Z" fill="url(#goldBase)" filter="url(#potato-texture)" />
+
+            <!-- Purple Patches (The characteristic Andean variegation) -->
+            <g filter="url(#potato-texture)">
+                <path d="M 150 180 Q 200 140, 250 200 T 300 150" fill="none" stroke="url(#purplePatch)"
+                    stroke-width="80" stroke-linecap="round" opacity="0.8" />
+                <path d="M 280 320 Q 320 280, 380 350 T 320 400" fill="none" stroke="url(#purplePatch)"
+                    stroke-width="60" stroke-linecap="round" opacity="0.6" />
+                <path d="M 180 340 Q 140 300, 120 380" fill="none" stroke="url(#purplePatch)" stroke-width="50"
+                    stroke-linecap="round" opacity="0.7" />
+            </g>
+
+            <!-- Crevices and Wrinkles -->
+            <g stroke="#78350f" stroke-width="1" fill="none" opacity="0.4" filter="blur(1px)">
+                <path d="M 220 150 Q 250 250, 230 350" />
+                <path d="M 330 180 Q 300 280, 350 380" />
+                <path d="M 150 250 Q 250 220, 350 250" />
+            </g>
+
+            <!-- Root Hairs (The "Best Artist" touch) -->
+            <g stroke="#92400e" stroke-width="0.5" fill="none">
+                <!-- Hair 1 -->
+                <path d="M 110 200 C 80 180, 70 220, 50 210" />
+                <!-- Hair 2 -->
+                <path d="M 380 120 C 400 90, 430 100, 450 80" />
+                <!-- Hair 3 -->
+                <path d="M 430 300 C 460 310, 470 280, 490 320" />
+                <!-- Hair 4 -->
+                <path d="M 150 410 C 130 440, 160 450, 140 480" />
+                <!-- Tiny fine lines across surface -->
+                <path d="M 200 200 Q 210 190, 220 200" opacity="0.3" />
+                <path d="M 350 300 Q 360 290, 370 300" opacity="0.3" />
+            </g>
+
+            <!-- Eyes (Potato nodes) -->
+            <g fill="#451a03" opacity="0.6">
+                <circle cx="210" cy="180" r="2" />
+                <circle cx="340" cy="220" r="3" />
+                <circle cx="280" cy="380" r="2" />
+                <circle cx="160" cy="300" r="1.5" />
+            </g>
+        </svg>
+    </div>
+
+    <p style="color: #64748b; font-size: 0.9rem; margin-top: 20px;">Created with organic SVG filters and mathematical
+        curves.</p>
+
+</body>
+
+</html>
